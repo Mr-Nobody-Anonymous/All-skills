@@ -6,7 +6,8 @@ const SCRIPT = path.join(
   __dirname,
   '..',
   '..',
-  'skills',
+  'awesome_skills',
+  'ecc',
   'openclaw-persona-forge',
   'gacha.py'
 );

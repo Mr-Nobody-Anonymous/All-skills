@@ -7,13 +7,13 @@ const path = require('path');
 const repoRoot = path.resolve(__dirname, '..', '..');
 
 const configureEccDocs = [
-  'skills/configure-ecc/SKILL.md',
+  'awesome_skills/ecc/configure-ecc/SKILL.md',
   'docs/zh-CN/skills/configure-ecc/SKILL.md',
   'docs/ja-JP/skills/configure-ecc/SKILL.md',
 ];
 
 const localizedWizardContract = {
-  'skills/configure-ecc/SKILL.md': [
+  'awesome_skills/ecc/configure-ecc/SKILL.md': [
     'Ask exactly one scope question',
     'Ask exactly one hook-mode question',
     'Show exactly one confirmation summary',

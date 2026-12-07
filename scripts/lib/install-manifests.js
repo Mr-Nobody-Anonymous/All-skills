@@ -177,23 +177,50 @@ function dedupeStrings(values) {
   return [...new Set((Array.isArray(values) ? values : []).map(value => String(value).trim()).filter(Boolean))];
 }
 
+// Returns { id, relPath } entries for every installable single-skill directory:
+// curated skills live under skills/<category>/<name>, catalogued upstream ECC
+// skills under awesome_skills/ecc/<name>. Flat skills/<name> (legacy) still work.
 function listSkillDirectoryIds(repoRoot) {
+  const entries = [];
+  const seen = new Set();
+  const add = (id, relPath) => {
+    if (id && !seen.has(id)) {
+      seen.add(id);
+      entries.push({ id, relPath });
+    }
+  };
   const skillsRoot = path.join(repoRoot, 'skills');
-  if (!fs.existsSync(skillsRoot) || !fs.statSync(skillsRoot).isDirectory()) {
-    return [];
+  if (fs.existsSync(skillsRoot) && fs.statSync(skillsRoot).isDirectory()) {
+    for (const entry of fs.readdirSync(skillsRoot, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const catDir = path.join(skillsRoot, entry.name);
+      if (fs.existsSync(path.join(catDir, 'SKILL.md'))) {
+        add(entry.name, path.posix.join('skills', entry.name));
+        continue;
+      }
+      for (const sub of fs.readdirSync(catDir, { withFileTypes: true })) {
+        if (sub.isDirectory() && fs.existsSync(path.join(catDir, sub.name, 'SKILL.md'))) {
+          add(sub.name, path.posix.join('skills', entry.name, sub.name));
+        }
+      }
+    }
   }
-
-  return fs.readdirSync(skillsRoot, { withFileTypes: true })
-    .filter(entry => entry.isDirectory())
-    .map(entry => entry.name)
-    .sort();
+  const eccRoot = path.join(repoRoot, 'awesome_skills', 'ecc');
+  if (fs.existsSync(eccRoot) && fs.statSync(eccRoot).isDirectory()) {
+    for (const entry of fs.readdirSync(eccRoot, { withFileTypes: true })) {
+      if (entry.isDirectory() && fs.existsSync(path.join(eccRoot, entry.name, 'SKILL.md'))) {
+        add(entry.name, path.posix.join('awesome_skills', 'ecc', entry.name));
+      }
+    }
+  }
+  return entries.sort((a, b) => a.id.localeCompare(b.id));
 }
 
 function addSyntheticSkillComponents({ repoRoot, modules, components }) {
   const moduleIds = new Set(modules.map(module => module.id));
   const componentIds = new Set(components.map(component => component.id));
 
-  for (const skillId of listSkillDirectoryIds(repoRoot)) {
+  for (const { id: skillId, relPath } of listSkillDirectoryIds(repoRoot)) {
     const componentId = `skill:${skillId}`;
     if (componentIds.has(componentId)) {
       continue;
@@ -205,7 +232,7 @@ function addSyntheticSkillComponents({ repoRoot, modules, components }) {
         id: moduleId,
         kind: 'skills',
         description: `Single-skill install surface for ${skillId}.`,
-        paths: [`skills/${skillId}`],
+        paths: [relPath],
         targets: SUPPORTED_INSTALL_TARGETS.slice(),
         dependencies: [],
         defaultInstall: false,

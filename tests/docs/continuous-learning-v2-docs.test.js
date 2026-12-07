@@ -22,7 +22,7 @@ function test(name, fn) {
 }
 
 const skillDocs = [
-  'skills/continuous-learning-v2/SKILL.md',
+  'awesome_skills/ecc/continuous-learning-v2/SKILL.md',
   'docs/zh-CN/skills/continuous-learning-v2/SKILL.md',
   'docs/tr/skills/continuous-learning-v2/SKILL.md',
   'docs/ko-KR/skills/continuous-learning-v2/SKILL.md',
@@ -44,7 +44,7 @@ for (const relativePath of skillDocs) {
 }
 
 const englishSkill = fs.readFileSync(
-  path.join(repoRoot, 'skills/continuous-learning-v2/SKILL.md'),
+  path.join(repoRoot, 'awesome_skills/ecc/continuous-learning-v2/SKILL.md'),
   'utf8'
 );
 

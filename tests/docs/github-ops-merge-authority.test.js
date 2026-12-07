@@ -7,7 +7,7 @@ const path = require('path');
 const repoRoot = path.resolve(__dirname, '..', '..');
 const policyDocs = [
   {
-    path: 'skills/github-ops/SKILL.md',
+    path: 'awesome_skills/ecc/github-ops/SKILL.md',
     approval: 'user approval',
     prohibition: 'never auto-merge',
   },
