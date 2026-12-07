@@ -38,7 +38,8 @@ const { spawnSync } = require('child_process');
 const repoRoot = path.resolve(__dirname, '..', '..');
 const scriptPath = path.join(
   repoRoot,
-  'skills',
+  'awesome_skills',
+  'ecc',
   'continuous-learning-v2',
   'scripts',
   'migrate-homunculus.sh'

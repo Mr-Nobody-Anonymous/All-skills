@@ -31,7 +31,7 @@ const path = require('path');
 
 const repoRoot = path.join(__dirname, '..', '..');
 const hookPath = path.join(repoRoot, 'scripts', 'hooks', 'gateguard-fact-force.js');
-const skillPath = path.join(repoRoot, 'skills', 'gateguard', 'SKILL.md');
+const skillPath = path.join(repoRoot, 'awesome_skills', 'ecc', 'gateguard', 'SKILL.md');
 
 let passed = 0;
 let failed = 0;

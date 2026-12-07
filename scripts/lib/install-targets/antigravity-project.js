@@ -8,7 +8,7 @@ const {
   normalizeRelativePath,
 } = require('./helpers');
 
-const SUPPORTED_SOURCE_PREFIXES = ['rules', 'commands', 'agents', 'skills'];
+const SUPPORTED_SOURCE_PREFIXES = ['rules', 'commands', 'agents', 'skills', 'awesome_skills/ecc'];
 
 function supportsAntigravitySourcePath(sourceRelativePath) {
   const normalizedPath = normalizeRelativePath(sourceRelativePath);
@@ -100,10 +100,15 @@ module.exports = createInstallTargetAdapter({
           if (
             normalizedSourcePath === 'skills'
             || normalizedSourcePath.startsWith('skills/')
+            || normalizedSourcePath === 'awesome_skills/ecc'
+            || normalizedSourcePath.startsWith('awesome_skills/ecc/')
           ) {
-            const skillRelativePath = normalizedSourcePath === 'skills'
-              ? ''
-              : normalizedSourcePath.slice('skills/'.length);
+            let skillRelativePath = '';
+            if (normalizedSourcePath.startsWith('skills/')) {
+              skillRelativePath = normalizedSourcePath.slice('skills/'.length);
+            } else if (normalizedSourcePath.startsWith('awesome_skills/ecc/')) {
+              skillRelativePath = normalizedSourcePath.slice('awesome_skills/ecc/'.length);
+            }
             return [
               createManagedScaffoldOperation(
                 module.id,

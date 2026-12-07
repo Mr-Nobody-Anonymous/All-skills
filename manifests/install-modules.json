@@ -69,6 +69,32 @@
       "stability": "stable"
     },
     {
+      "id": "rules-core",
+      "kind": "rules",
+      "description": "Shared and language rules for supported harness targets.",
+      "paths": [
+        "rules"
+      ],
+      "targets": [
+        "claude",
+        "claude-project",
+        "cursor",
+        "antigravity",
+        "codebuddy",
+        "joycode",
+        "qwen",
+        "zed",
+        "hermes",
+        "openclaw",
+        "kimi",
+        "adal"
+      ],
+      "dependencies": [],
+      "defaultInstall": true,
+      "cost": "light",
+      "stability": "stable"
+    },
+    {
       "id": "agents-core",
       "kind": "agents",
       "description": "Agent definitions and project-level agent guidance.",
@@ -1095,7 +1121,7 @@
     {
       "id": "ito-compute",
       "kind": "skills",
-      "description": "Authenticated Itô GPU inventory, RFQ, status, device revocation, and explicitly gated node-qualification workflows through the separately installed canonical CLI.",
+      "description": "Authenticated It\u00f4 GPU inventory, RFQ, status, device revocation, and explicitly gated node-qualification workflows through the separately installed canonical CLI.",
       "paths": [
         "skills/ito/ito-compute",
         "skills/ito/ito-inference",
@@ -1460,32 +1486,6 @@
       ],
       "defaultInstall": false,
       "cost": "medium",
-      "stability": "stable"
-    },
-    {
-      "id": "rules-core",
-      "kind": "rules",
-      "description": "Shared and language rules for supported harness targets.",
-      "paths": [
-        "rules"
-      ],
-      "targets": [
-        "claude",
-        "claude-project",
-        "cursor",
-        "antigravity",
-        "codebuddy",
-        "joycode",
-        "qwen",
-        "zed",
-        "hermes",
-        "openclaw",
-        "kimi",
-        "adal"
-      ],
-      "dependencies": [],
-      "defaultInstall": true,
-      "cost": "light",
       "stability": "stable"
     },
     {

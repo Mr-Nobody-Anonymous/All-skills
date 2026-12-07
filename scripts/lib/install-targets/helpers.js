@@ -344,6 +344,18 @@ function createInstallTargetAdapter(config) {
         return targetRoot;
       }
 
+      if (normalizedSourcePath === 'awesome_skills/ecc') {
+        return path.join(targetRoot, 'skills');
+      }
+
+      if (normalizedSourcePath.startsWith('awesome_skills/ecc/')) {
+        return path.join(
+          targetRoot,
+          'skills',
+          normalizedSourcePath.slice('awesome_skills/ecc/'.length)
+        );
+      }
+
       return path.join(targetRoot, normalizedSourcePath);
     },
     determineStrategy(sourceRelativePath) {
