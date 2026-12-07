@@ -9,8 +9,8 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const repoRoot = path.resolve(__dirname, '..', '..');
-const scanScript = path.join(repoRoot, 'skills', 'skill-stocktake', 'scripts', 'scan.sh');
-const quickDiffScript = path.join(repoRoot, 'skills', 'skill-stocktake', 'scripts', 'quick-diff.sh');
+const scanScript = path.join(repoRoot, 'awesome_skills', 'ecc', 'skill-stocktake', 'scripts', 'scan.sh');
+const quickDiffScript = path.join(repoRoot, 'awesome_skills', 'ecc', 'skill-stocktake', 'scripts', 'quick-diff.sh');
 
 let passed = 0;
 let failed = 0;

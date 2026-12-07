@@ -73,14 +73,7 @@ function isExternalOrAnchor(target) {
   );
 }
 
-// Resolve `target` (a relative link from `sourceDir`) to its repo-relative
-// path, then return the install-relative path it should point to, or null when
-// the target is not installed by this plan (leave such links untouched).
-function resolveInstalledTarget(target, sourceDir, index) {
-  const hadTrailingSlash = target.endsWith('/');
-  const resolved = stripTrailingSlash(toPosix(posix.normalize(posix.join(sourceDir, target))));
-
-  // Escapes the repo root (starts with `..`) -> not something we placed.
+function lookupResolvedTarget(resolved, hadTrailingSlash, index) {
   if (resolved === '' || resolved === '.' || resolved.startsWith('..')) {
     return null;
   }
@@ -91,6 +84,30 @@ function resolveInstalledTarget(target, sourceDir, index) {
   if (index.byDir.has(resolved)) {
     return { installed: index.byDir.get(resolved), trailingSlash: hadTrailingSlash };
   }
+  return null;
+}
+
+// Resolve `target` (a relative link from `sourceDir`) to its repo-relative
+// path, then return the install-relative path it should point to, or null when
+// the target is not installed by this plan (leave such links untouched).
+function resolveInstalledTarget(target, sourceDir, index) {
+  const hadTrailingSlash = target.endsWith('/');
+  const resolved = stripTrailingSlash(toPosix(posix.normalize(posix.join(sourceDir, target))));
+  const direct = lookupResolvedTarget(resolved, hadTrailingSlash, index);
+  if (direct) {
+    return direct;
+  }
+
+  // Vendored ECC skills live under `awesome_skills/ecc/<id>` in-repo while
+  // keeping links authored for upstream `skills/<id>` (e.g. `../../rules/...`).
+  if (sourceDir === 'awesome_skills/ecc' || sourceDir.startsWith('awesome_skills/ecc/')) {
+    const logicalSourceDir = `skills${sourceDir.slice('awesome_skills/ecc'.length)}`;
+    const logicalResolved = stripTrailingSlash(
+      toPosix(posix.normalize(posix.join(logicalSourceDir, target)))
+    );
+    return lookupResolvedTarget(logicalResolved, hadTrailingSlash, index);
+  }
+
   return null;
 }
 

@@ -28,7 +28,7 @@ function getClaudeManagedDestinationPath(adapter, sourceRelativePath, input) {
     );
   }
 
-  if (normalizedSourcePath === 'skills') {
+  if (normalizedSourcePath === 'skills' || normalizedSourcePath === 'awesome_skills/ecc') {
     return path.join(targetRoot, 'skills');
   }
 
@@ -37,6 +37,14 @@ function getClaudeManagedDestinationPath(adapter, sourceRelativePath, input) {
       targetRoot,
       'skills',
       normalizedSourcePath.slice('skills/'.length)
+    );
+  }
+
+  if (normalizedSourcePath.startsWith('awesome_skills/ecc/')) {
+    return path.join(
+      targetRoot,
+      'skills',
+      normalizedSourcePath.slice('awesome_skills/ecc/'.length)
     );
   }
 

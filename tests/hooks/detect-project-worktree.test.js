@@ -64,7 +64,8 @@ function runBash(command, options = {}) {
 const repoRoot = path.resolve(__dirname, '..', '..');
 const detectProjectPath = path.join(
   repoRoot,
-  'skills',
+  'awesome_skills',
+  'ecc',
   'continuous-learning-v2',
   'scripts',
   'detect-project.sh'

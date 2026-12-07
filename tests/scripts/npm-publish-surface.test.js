@@ -257,9 +257,9 @@ function main() {
         "docs/design/ecc-memory-vault.md",
         "schemas/install-state.schema.json",
         "schemas/memory.schema.json",
-        "skills/backend-patterns/SKILL.md",
-        "skills/skill-comply/SKILL.md",
-        "skills/unified-memory/SKILL.md",
+        "awesome_skills/ecc/backend-patterns/SKILL.md",
+        "awesome_skills/ecc/skill-comply/SKILL.md",
+        "awesome_skills/ecc/unified-memory/SKILL.md",
       ]) {
         assert.ok(
           packagedPaths.has(requiredPath),
