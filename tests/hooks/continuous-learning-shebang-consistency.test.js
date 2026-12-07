@@ -33,7 +33,7 @@ function test(name, fn) {
 }
 
 const repoRoot = path.resolve(__dirname, '..', '..');
-const skillDir = path.join(repoRoot, 'skills', 'continuous-learning-v2');
+const skillDir = path.join(repoRoot, 'awesome_skills', 'ecc', 'continuous-learning-v2');
 const PORTABLE_SHEBANG = '#!/usr/bin/env bash';
 const HARDCODED_SHEBANG = '#!/bin/bash';
 

@@ -6,7 +6,7 @@ const path = require('path');
 
 const REPO_ROOT = path.join(__dirname, '..', '..');
 const SKILL_PATHS = [
-  'skills/unified-memory/SKILL.md',
+  'awesome_skills/ecc/unified-memory/SKILL.md',
   '.agents/skills/unified-memory/SKILL.md',
   '.cursor/skills/unified-memory/SKILL.md',
 ];

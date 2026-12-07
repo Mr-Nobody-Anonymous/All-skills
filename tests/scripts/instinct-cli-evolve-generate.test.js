@@ -10,7 +10,8 @@ let failed = 0;
 const repoRoot = path.resolve(__dirname, '..', '..');
 const cliPath = path.join(
   repoRoot,
-  'skills',
+  'awesome_skills',
+  'ecc',
   'continuous-learning-v2',
   'scripts',
   'instinct-cli.py'

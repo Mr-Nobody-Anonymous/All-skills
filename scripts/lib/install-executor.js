@@ -435,6 +435,12 @@ function planAntigravityLegacyInstall(context) {
     sourceRelativeDir: 'skills',
     destinationDir: path.join(targetRoot, 'skills')
   });
+  addRecursiveCopyOperations(operations, {
+    moduleId: 'legacy-antigravity-install',
+    sourceRoot: context.sourceRoot,
+    sourceRelativeDir: path.join('awesome_skills', 'ecc'),
+    destinationDir: path.join(targetRoot, 'skills')
+  });
 
   return {
     mode: 'legacy',
