@@ -65,14 +65,16 @@ function cleanupDir(dir) {
 const repoRoot = path.resolve(__dirname, '..', '..');
 const detectProjectPath = path.join(
   repoRoot,
-  'skills',
+  'awesome_skills',
+  'ecc',
   'continuous-learning-v2',
   'scripts',
   'detect-project.sh'
 );
 const instinctCliPath = path.join(
   repoRoot,
-  'skills',
+  'awesome_skills',
+  'ecc',
   'continuous-learning-v2',
   'scripts',
   'instinct-cli.py'

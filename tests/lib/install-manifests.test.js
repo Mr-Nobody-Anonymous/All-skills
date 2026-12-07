@@ -187,7 +187,7 @@ function runTests() {
     });
     assert.deepStrictEqual(plan.selectedModuleIds, ['skill-continuous-learning-v2']);
     assert.ok(
-      plan.operations.some(operation => operation.sourceRelativePath === 'skills/continuous-learning-v2'),
+      plan.operations.some(operation => operation.sourceRelativePath === 'awesome_skills/ecc/continuous-learning-v2'),
       'Should plan only the continuous-learning-v2 skill path'
     );
   })) passed++; else failed++;
@@ -400,7 +400,7 @@ function runTests() {
     assert.ok(plan.selectedModuleIds.includes('security'),
       'Should include security through machine-learning dependencies');
     assert.ok(plan.operations.some(operation => (
-      operation.sourceRelativePath === 'skills/mle-workflow'
+      operation.sourceRelativePath === 'awesome_skills/ecc/mle-workflow'
     )), 'Should install the MLE workflow skill');
   })) passed++; else failed++;
 
@@ -418,7 +418,7 @@ function runTests() {
       assert.ok(!plan.skippedModuleIds.includes('machine-learning'),
         `Should not skip machine-learning module for ${target}`);
       assert.ok(plan.operations.some(operation => (
-        operation.sourceRelativePath === 'skills/mle-workflow'
+        operation.sourceRelativePath === 'awesome_skills/ecc/mle-workflow'
       )), `Should install the MLE workflow skill for ${target}`);
     }
   })) passed++; else failed++;
@@ -437,7 +437,7 @@ function runTests() {
       operation.sourceRelativePath === 'agents'
     )), 'Should install the agent directory that contains mle-reviewer.md');
     assert.ok(plan.operations.some(operation => (
-      operation.sourceRelativePath === 'skills/mle-workflow'
+      operation.sourceRelativePath === 'awesome_skills/ecc/mle-workflow'
     )), 'Should install the MLE workflow skill');
   })) passed++; else failed++;
 

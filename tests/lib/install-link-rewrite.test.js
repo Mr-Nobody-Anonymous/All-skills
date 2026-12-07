@@ -178,7 +178,7 @@ function runTests() {
 
     let changedLinks = 0;
     for (const skill of ['react-patterns', 'react-performance', 'react-testing']) {
-      const sourceRel = `skills/${skill}/SKILL.md`;
+      const sourceRel = `awesome_skills/ecc/${skill}/SKILL.md`;
       const content = fs.readFileSync(path.join(REPO_ROOT, sourceRel), 'utf8');
       assert.ok(content.includes('](../../rules/'), `${sourceRel} should have a broken link pre-fix`);
       const rewritten = rewriteRelativeLinks(content, { sourceRel, index: realIndex });
