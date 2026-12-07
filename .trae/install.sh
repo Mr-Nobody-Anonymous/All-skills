@@ -147,9 +147,10 @@ do_install() {
         done
     fi
 
-    # Copy skills from repo root (if available)
-    if [ -d "$REPO_ROOT/skills" ]; then
-        for d in "$REPO_ROOT/skills"/*/; do
+    # Copy skills from repo root and vendored ECC skills (if available)
+    for skills_base in "$REPO_ROOT/skills" "$REPO_ROOT/awesome_skills/ecc"; do
+        [ -d "$skills_base" ] || continue
+        for d in "$skills_base"/*/; do
             [ -d "$d" ] || continue
             # Strip trailing slash so find emits single-slash paths and the
             # prefix removal below does not leave a leading slash (which would
@@ -173,7 +174,7 @@ do_install() {
                 skills=$((skills + 1))
             fi
         done
-    fi
+    done
 
     # Copy rules from repo root
     if [ -d "$REPO_ROOT/rules" ]; then

@@ -14,7 +14,8 @@ const path = require('node:path');
 const repoRoot = path.resolve(__dirname, '..', '..');
 const observeShPath = path.join(
   repoRoot,
-  'skills',
+  'awesome_skills',
+  'ecc',
   'continuous-learning-v2',
   'hooks',
   'observe.sh'

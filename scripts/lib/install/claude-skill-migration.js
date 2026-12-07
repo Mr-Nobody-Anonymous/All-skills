@@ -93,17 +93,28 @@ function describeClaudeSkillOperation(targetRoot, operation) {
   }
 
   const sourceParts = sourceRelativePath.split('/');
-  if (sourceParts[0] !== 'skills' || sourceParts.length < 3 || !sourceParts[1]) {
+  let skillName = null;
+  let relativeParts = null;
+  if (sourceParts[0] === 'skills' && sourceParts.length >= 3 && sourceParts[1]) {
+    skillName = sourceParts[1];
+    relativeParts = sourceParts.slice(2);
+  } else if (
+    sourceParts[0] === 'awesome_skills'
+    && sourceParts[1] === 'ecc'
+    && sourceParts.length >= 4
+    && sourceParts[2]
+  ) {
+    skillName = sourceParts[2];
+    relativeParts = sourceParts.slice(3);
+  } else {
     return null;
   }
 
-  const skillName = sourceParts[1];
-  const relativeParts = sourceParts.slice(2);
   const flatSkillRoot = path.join(targetRoot, 'skills', skillName);
   const legacySkillRoot = path.join(targetRoot, 'skills', 'ecc', skillName);
 
   return {
-    sourceKey: sourceRelativePath,
+    sourceKey: ['skills', skillName, ...relativeParts].join('/'),
     skillName,
     flatSkillRoot,
     flatDestinationPath: path.join(flatSkillRoot, ...relativeParts),

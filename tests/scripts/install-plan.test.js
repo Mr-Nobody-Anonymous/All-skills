@@ -119,8 +119,8 @@ function runTests() {
     const parsed = JSON.parse(result.stdout);
     assert.deepStrictEqual(parsed.includedComponentIds, ['skill:continuous-learning-v2']);
     assert.deepStrictEqual(parsed.selectedModuleIds, ['skill-continuous-learning-v2']);
-    assert.ok(parsed.operations.some(operation => operation.sourceRelativePath === 'skills/continuous-learning-v2'));
-    assert.ok(!parsed.operations.some(operation => operation.sourceRelativePath === 'skills/tdd-workflow'));
+    assert.ok(parsed.operations.some(operation => operation.sourceRelativePath === 'awesome_skills/ecc/continuous-learning-v2'));
+    assert.ok(!parsed.operations.some(operation => operation.sourceRelativePath === 'awesome_skills/ecc/tdd-workflow'));
   })) passed++; else failed++;
 
   if (test('loads planning intent from ecc-install.json', () => {
