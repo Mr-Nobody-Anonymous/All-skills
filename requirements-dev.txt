@@ -36,9 +36,9 @@ colorama==0.4.6 ; os_name == 'nt' or sys_platform == 'win32'
     #   pytest
 coverage==7.16.2
     # via pytest-cov
-cryptography==51.0.0 ; platform_machine != 'ppc64le' and platform_machine != 's390x' and sys_platform == 'linux'
+cryptography==51.0.1 ; platform_machine != 'ppc64le' and platform_machine != 's390x' and sys_platform == 'linux'
     # via secretstorage
-distlib==0.4.4
+distlib==0.4.5
     # via virtualenv
 docutils==0.23.1
     # via readme-renderer
@@ -60,7 +60,7 @@ id==1.6.1
     # via twine
 identify==2.6.20
     # via pre-commit
-idna==3.21
+idna==3.22
     # via
     #   anyio
     #   httpx
@@ -142,9 +142,9 @@ pytest==9.2.0
     #   pytest-github-actions-annotate-failures
 pytest-cov==7.1.0
     # via all-skills (pyproject.toml)
-pytest-github-actions-annotate-failures==0.4.2
+pytest-github-actions-annotate-failures==0.4.3
     # via all-skills (pyproject.toml)
-python-discovery==1.9.9
+python-discovery==1.9.11
     # via virtualenv
 python-dotenv==1.2.4
     # via all-skills (pyproject.toml)
@@ -181,7 +181,7 @@ rpds-py==2026.6.3 ; python_full_version >= '3.11'
     # via
     #   jsonschema
     #   referencing
-ruff==0.17.6
+ruff==0.17.7
     # via all-skills (pyproject.toml)
 secretstorage==3.5.0 ; platform_machine != 'ppc64le' and platform_machine != 's390x' and sys_platform == 'linux'
     # via keyring
@@ -193,7 +193,7 @@ tomli==2.5.0 ; python_full_version <= '3.11'
     #   pytest
 twine==7.0.0
     # via all-skills (pyproject.toml)
-types-pyyaml==6.0.12.20261122
+types-pyyaml==6.0.12.20261206
     # via all-skills (pyproject.toml)
 types-requests==2.33.0.20261030
     # via all-skills (pyproject.toml)
@@ -211,7 +211,7 @@ urllib3==2.8.0
     #   requests
     #   twine
     #   types-requests
-virtualenv==21.15.14
+virtualenv==21.17.3
     # via pre-commit
 zipp==4.1.2 ; (python_full_version < '3.10.2' and platform_machine == 'ppc64le') or (python_full_version < '3.10.2' and platform_machine == 's390x') or (python_full_version < '3.12' and platform_machine != 'ppc64le' and platform_machine != 's390x')
     # via importlib-metadata
